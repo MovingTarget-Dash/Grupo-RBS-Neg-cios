@@ -104,9 +104,34 @@
   [id^="sec-"]{scroll-margin-top:16px;}
   .brand-block{display:flex;align-items:center;gap:18px;min-width:0;}
   .brand-logo{width:68px;height:68px;border-radius:50%;border:1.5px solid #fff;flex-shrink:0;object-fit:cover;background:#fff;}
-  .top-nav{display:flex;gap:14px;flex-wrap:wrap;margin:-6px 0 26px;}
-  .top-nav a{flex:1 1 140px;text-align:center;text-decoration:none;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;font-weight:600;color:var(--accent-2);background:var(--panel);border:1px solid var(--accent-2);border-radius:10px;padding:14px 16px;transition:background .15s,color .15s;}
+  .top-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-6px 0 26px;}
+  @media(max-width:700px){.top-nav{grid-template-columns:repeat(2,1fr);}}
+  .top-nav a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;font-weight:600;color:var(--accent-2);background:var(--panel);border:1px solid var(--accent-2);border-radius:10px;padding:14px 16px;transition:background .15s,color .15s;}
   .top-nav a:hover,.top-nav a:focus-visible{background:var(--accent-2);color:var(--bg);outline:none;}
+  #adsTable{min-width:900px;font-size:12px;}
+  #adsTable th{font-size:9.5px;padding:8px 8px;}
+  #adsTable td{padding:8px 8px;white-space:nowrap;}
+  #adsTable td.peca{white-space:normal;font-family:var(--sans);font-weight:500;min-width:200px;}
+  #adsTable th:nth-child(n+6),#adsTable td:nth-child(n+6){text-align:right;}
+  #adsTable td.fmt{color:#fff;font-size:10.5px;font-family:var(--sans);}
+  #adsTable tfoot td:first-child{text-align:left;}
+  #adsTable tfoot td:nth-child(n+2){text-align:right;}
+  #adsTable tfoot td{font-weight:700;border-top:1px solid #555860;border-bottom:none;}
+  .ad-chip{display:inline-block;font-size:9.5px;border:1px solid;border-radius:20px;padding:1px 7px;margin-right:4px;}
+  .top-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin:4px 0 10px;}
+  .top-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+  .top-card{display:flex;gap:12px;background:var(--bg);border:1px solid var(--panel-border);border-radius:8px;padding:12px;min-width:0;}
+  .top-thumb{position:relative;width:96px;flex-shrink:0;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#262a33;align-self:flex-start;}
+  .top-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .top-rank{position:absolute;left:0;top:0;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--bg);padding:2px 7px;border-radius:0 0 6px 0;}
+  .top-info{min-width:0;flex:1;display:flex;flex-direction:column;}
+  .top-fmt{align-self:flex-end;margin-top:auto;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;border:1px solid #555860;border-radius:6px;padding:4px 10px;}
+  .top-cod{font-family:var(--mono);font-size:11px;color:var(--ink-dim);}
+  .top-name{font-size:12.5px;font-weight:600;line-height:1.3;margin:2px 0 4px;}
+  .top-meta{font-size:10.5px;color:var(--ink-dim);}
+  .top-value{font-family:var(--mono);font-size:17px;font-weight:700;margin:10px 0 2px;}
+  .top-sub{font-family:var(--mono);font-size:10px;color:var(--ink-dim);line-height:1.5;}
+  @media(max-width:900px){.top-row{grid-template-columns:1fr;}}
   .budget-row{grid-template-columns:repeat(3,1fr) .75fr;}
   .budget-row .stage-card:last-child,.stage-card.obj-card{border-color:#555860;} /* orçado total e objetivos: borda 20% mais clara */
   @media(max-width:900px){.budget-row{grid-template-columns:repeat(2,1fr);}}
@@ -115,7 +140,7 @@
   .to-top.show{opacity:1;visibility:visible;transform:none;}
   .to-top:hover,.to-top:focus-visible{background:var(--accent);color:var(--bg);outline:none;}
   @media(max-width:560px){.to-top{right:14px;bottom:14px;padding:11px 14px;}}
-  @media(max-width:560px){.brand-logo{width:60px;height:60px;}.top-nav a{flex-basis:calc(50% - 7px);}}
+  @media(max-width:560px){.brand-logo{width:60px;height:60px;}}
 </style>
 </head>
 <body>
@@ -134,9 +159,13 @@
 
   <nav class="top-nav" aria-label="Navega&ccedil;&atilde;o do relat&oacute;rio">
     <a href="#sec-planejamento">Or&ccedil;amento</a>
+    <a href="#sec-orcado">Or&ccedil;ado x Realizado</a>
     <a href="#sec-tipos">Tipos de campanhas</a>
     <a href="#sec-detalhe">M&eacute;tricas</a>
     <a href="#sec-estrutura">Estrutura e p&uacute;blicos</a>
+    <a href="#sec-anuncios">An&uacute;ncios do per&iacute;odo</a>
+    <a href="#sec-top-ig">Top 3 Instagram</a>
+    <a href="#sec-top-fb">Top 3 Facebook</a>
   </nav>
 
   <div class="panel">
@@ -157,6 +186,13 @@
         <tr><td class="brand">2) Reconhecimento &middot; Facebook [Topo de Funil]</td><td style="text-align:center" id="idxSpend1"></td></tr>
         <tr><td class="brand">3) Tr&aacute;fego &middot; Perfil Instagram [Meio de Funil]</td><td style="text-align:center" id="idxSpend2"></td></tr>
       </tbody>
+      <tfoot>
+        <tr>
+          <td style="border-bottom:none;border-top:1px solid #555860;"></td>
+          <td class="brand" style="font-weight:700;border-bottom:none;border-top:1px solid #555860;">Total</td>
+          <td id="idxTotal" style="text-align:center;font-weight:700;color:var(--accent);border-bottom:none;border-top:1px solid #555860;"></td>
+        </tr>
+      </tfoot>
     </table>
     <div class="foot-note">
       Fonte: conector <strong>Meta Ads (MCP)</strong> &mdash; conta Grupo RBS (Comunica&ccedil;&atilde;o) (604645906372904), dados ao vivo da API.
@@ -416,6 +452,39 @@
     <div class="foot-note">Estrutura conforme o briefing do cliente. Nas campanhas 01 e 02 os tr&ecirc;s conjuntos s&atilde;o p&uacute;blicos frios (Aberto, Interesses e Lookalike 1% de engajados IG e FB em 90 dias), com destino ao link do perfil; na 03, o conjunto reune p&uacute;blico morno (engajados IG 90d) e frio (Lookalike 1%) com Advantage+. Todos com faixa et&aacute;ria e geografia [RS]. Na campanha 02 o r&oacute;tulo dos conjuntos &eacute; <code>[FB]</code>.</div>
   </div>
 
+  <div class="panel stage-panel" id="sec-anuncios">
+    <div class="panel-head">
+      <h2>18 - An&uacute;ncios do per&iacute;odo</h2>
+      <span class="note" id="adsNote"></span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table id="adsTable">
+        <thead><tr><th>An&uacute;ncio</th><th>Pe&ccedil;a</th><th>Formato</th><th>Post</th><th>Campanhas</th><th>Investimento</th><th>Impress&otilde;es</th><th>Visualiza&ccedil;&otilde;es</th><th>Engajamento</th><th>Cliques no link</th><th>LPV</th></tr></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+    <div class="foot-note">An&uacute;ncios com o mesmo c&oacute;digo (AD 01, AD 02&hellip;) s&atilde;o somados em uma linha, reunindo todos os conjuntos e as 3 campanhas (IG = Reconhecimento Instagram &middot; FB = Reconhecimento Facebook &middot; TR = Tr&aacute;fego). S&oacute; aparecem an&uacute;ncios com investimento no per&iacute;odo. Alcance n&atilde;o aparece porque n&atilde;o &eacute; som&aacute;vel entre an&uacute;ncios. Formato conforme o prefixo do nome do an&uacute;ncio (V_ = v&iacute;deo, C_ = carrossel, IMG_ = imagem); AD 01A, AD 13, AD 14B, AD 15 e AD 22 foram conferidos no criativo. "Post" = data da publica&ccedil;&atilde;o.</div>
+  </div>
+
+  <div class="panel stage-panel" id="sec-top-ig">
+    <div class="panel-head">
+      <h2>19 - Top 3 an&uacute;ncios &middot; Instagram</h2>
+      <span class="note">investimento &middot; visualiza&ccedil;&otilde;es &middot; engajamento</span>
+    </div>
+    <div id="topAdsIG"></div>
+    <div class="foot-note">S&oacute; a veicula&ccedil;&atilde;o no Instagram: campanhas 01 (Reconhecimento IG) e 03 (Tr&aacute;fego para o perfil). Ranking a partir da mesma base do container 18 (an&uacute;ncios somados por c&oacute;digo, 15/09 a 05/12). A imagem &eacute; a capa do post/an&uacute;ncio.</div>
+  </div>
+
+  <div class="panel stage-panel" id="sec-top-fb">
+    <div class="panel-head">
+      <h2>20 - Top 3 an&uacute;ncios &middot; Facebook</h2>
+      <span class="note">investimento &middot; visualiza&ccedil;&otilde;es &middot; engajamento</span>
+    </div>
+    <div id="topAdsFB"></div>
+    <div class="foot-note">S&oacute; a veicula&ccedil;&atilde;o no Facebook: campanha 02 (Reconhecimento FB), que teve 5 an&uacute;ncios no per&iacute;odo. Ranking a partir da mesma base do container 18 (an&uacute;ncios somados por c&oacute;digo, 15/09 a 05/12). A imagem &eacute; a capa do post/an&uacute;ncio.</div>
+  </div>
+
   <footer>Gerado ao vivo pelo conector Meta Ads (MCP) &mdash; conta Grupo RBS (Comunica&ccedil;&atilde;o) (604645906372904) &middot; Grupo RBS Neg&oacute;cios &middot; 15 set &mdash; 05 dez 2026</footer>
 </div>
 
@@ -663,7 +732,8 @@ function fmtNum(v){return Number(v).toLocaleString('pt-BR',{maximumFractionDigit
 function safeDiv(a,b){return b>0?a/b:NaN;}
 const pct2 = v => v.toFixed(2).replace('.',',')+'%';
 
-['r','f','t'].forEach((k,i)=>{document.getElementById('idxSpend'+i).textContent = fmtMoney(T(k).spend);});
+['r','f','t'].forEach((k,i)=>{document.getElementById('idxSpend'+i).textContent = fmtMoney2(T(k).spend);});
+document.getElementById('idxTotal').textContent = fmtMoney2(t.spend);
 
 const PEND_P = REACH_CFG.periodo.reach==null, PEND_M = mkeys.some(k=>REACH_CFG[k].reach==null);
 const kpis = [
@@ -972,6 +1042,149 @@ document.getElementById('stageFoot2').innerHTML =
   function upd(){ b.classList.toggle('show', window.scrollY>400); }
   window.addEventListener('scroll', upd, {passive:true}); upd();
   b.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+})();
+</script>
+<script>
+// ---- 18 - anúncios do período: [código, campanha(r|f|t), gasto, impressões, visualizações, engajamento, cliques no link, LPV]
+(function(){
+const ADS = [
+["24", "t", 21.89, 3896, 3767, 1056, 98, 76],
+["23", "t", 1.16, 149, 149, 41, 6, 2],
+["24", "r", 5.86, 4256, 4218, 146, 8, 0],
+["23", "r", 2.12, 1549, 1526, 67, 1, 0],
+["24", "r", 0.58, 464, 456, 21, 0, 0],
+["23", "r", 7.28, 5462, 5404, 105, 2, 0],
+["14A", "f", 0.75, 630, 611, 181, 0, 0],
+["15", "f", 37.0, 28260, 28338, 261, 1, 0],
+["15", "f", 41.75, 39012, 39207, 201, 0, 0],
+["14A", "f", 52.75, 48231, 44973, 12198, 1, 0],
+["19", "f", 94.26, 79369, 79540, 468, 15, 0],
+["14A", "f", 8.23, 6356, 6149, 1856, 2, 0],
+["19", "f", 102.26, 79176, 79529, 328, 8, 0],
+["15", "f", 42.48, 34794, 34946, 376, 0, 0],
+["22", "t", 86.6, 14837, 15173, 5045, 312, 246],
+["22", "r", 21.74, 16400, 16359, 276, 12, 0],
+["22", "r", 21.53, 15640, 15617, 78, 18, 0],
+["15", "f", 238.88, 214799, 215289, 1911, 0, 0],
+["14A", "f", 179.2, 148871, 140157, 39892, 10, 0],
+["21", "t", 0.63, 180, 183, 32, 4, 4],
+["20", "t", 388.86, 35446, 34562, 12391, 1727, 1422],
+["21", "r", 40.77, 22624, 22561, 759, 10, 0],
+["20", "r", 68.12, 39378, 39118, 1352, 28, 0],
+["21", "r", 2.84, 1672, 1671, 82, 0, 0],
+["16", "t", 248.99, 26318, 25727, 12693, 1164, 973],
+["17", "t", 152.7, 19485, 19677, 6291, 321, 243],
+["16", "r", 61.2, 39564, 39143, 1927, 28, 0],
+["17", "r", 77.52, 53337, 53164, 478, 34, 0],
+["16", "r", 46.43, 29793, 29627, 1647, 30, 0],
+["17", "r", 62.74, 42361, 42277, 432, 28, 0],
+["18", "t", 8.01, 1421, 1410, 357, 16, 12],
+["10", "f", 96.04, 80936, 77563, 13261, 7, 0],
+["12", "f", 55.65, 49498, 48019, 12481, 4, 0],
+["16", "r", 0.31, 271, 266, 20, 0, 0],
+["16", "r", 0.18, 173, 172, 2, 0, 0],
+["16", "r", 0.39, 310, 308, 14, 0, 0],
+["14B", "t", 0.19, 38, 38, 0, 0, 0],
+["13", "t", 89.94, 14712, 17341, 5308, 228, 164],
+["09", "t", 118.0, 34244, 34506, 3420, 519, 414],
+["14B", "r", 50.97, 43097, 43110, 20, 16, 0],
+["14B", "r", 29.97, 26126, 26132, 7, 7, 0],
+["14B", "r", 63.09, 51960, 51971, 33, 29, 0],
+["13", "r", 6.3, 4949, 4939, 120, 2, 0],
+["13", "r", 3.87, 3239, 3236, 40, 0, 0],
+["13", "r", 87.87, 71486, 71210, 1243, 54, 0],
+["08", "r", 112.7, 85914, 85396, 4547, 61, 0],
+["08", "r", 90.9, 70362, 69988, 3847, 48, 0],
+["08", "r", 85.87, 70910, 70651, 2382, 62, 0],
+["12", "f", 37.23, 33607, 31760, 8176, 1, 0],
+["12", "f", 37.6, 33325, 31154, 7195, 1, 0],
+["13", "r", 0.52, 467, 465, 12, 0, 0],
+["11", "r", 22.37, 16110, 16021, 677, 7, 0],
+["11", "r", 16.45, 12071, 12015, 541, 3, 0],
+["11", "r", 15.86, 12296, 12163, 358, 16, 0],
+["09", "r", 41.96, 32321, 32219, 377, 18, 0],
+["09", "r", 33.67, 26306, 26191, 392, 11, 0],
+["09", "r", 33.55, 27488, 27322, 267, 23, 0],
+["11", "t", 70.42, 13292, 12965, 3836, 282, 246],
+["10", "f", 94.96, 83783, 79290, 11251, 3, 0],
+["10", "f", 95.92, 81640, 77696, 11890, 5, 0],
+["03", "t", 0.75, 136, 139, 13, 3, 3],
+["07", "t", 277.5, 23287, 23355, 5736, 899, 758],
+["02", "t", 8.84, 1409, 1491, 395, 33, 23],
+["04", "t", 0.75, 96, 96, 12, 1, 1],
+["05", "t", 122.72, 17743, 18634, 5300, 358, 203],
+["01B", "t", 167.0, 19855, 21010, 8197, 381, 279],
+["08", "t", 90.91, 16329, 15717, 6573, 504, 391],
+["06", "t", 36.52, 6800, 6953, 1310, 102, 75],
+["06", "r", 30.46, 24338, 24225, 783, 29, 0],
+["05", "r", 96.21, 63990, 63419, 2039, 85, 0],
+["02", "r", 77.24, 37357, 37202, 1044, 36, 0],
+["06", "r", 61.14, 46319, 46092, 1002, 27, 0],
+["05", "r", 89.88, 57080, 56496, 1772, 79, 0],
+["05", "r", 59.79, 112592, 112674, 1709, 410, 0],
+["06", "r", 99.43, 83655, 83293, 1758, 190, 0],
+["02", "r", 144.21, 86300, 85841, 557, 62, 0],
+["03", "r", 2.38, 1420, 1421, 17, 0, 0],
+["01A", "r", 1.0, 641, 641, 0, 0, 0]
+];
+const TITULOS = {"01A": "Dia do Cliente (teste)", "01B": "Campanhas e notícias", "02": "Campanhas e notícias", "03": "SP2B", "04": "SP2B (Saiba mais)", "05": "Halloween Assombrado", "06": "Um perfil que traduz / Já imaginou um perfil", "07": "Carol Sanchez", "08": "XP", "09": "Campanhas + criativas", "10": "Dia Nacional do Rádio", "11": "Depoimento", "12": "Dia das Crianças", "13": "Imobi", "14A": "Tudo fica melhor JÁ", "14B": "Uma história que...", "15": "JÁ", "16": "A Gaúcha chega a 1 milhão", "17": "Campanhas e notícias + criativas", "18": "O futuro do trabalho", "19": "O teu dia começa melhor (BDRG)", "20": "Quem anuncia na RBS vende mais", "21": "GTA 6", "22": "Campanhas e notícias + criativas", "23": "Neste ano a gente viveu muito", "24": "Uma noite para celebrar"};
+// formato: prefixo do nome (V_ = vídeo, C_ = carrossel, IMG_ = imagem); 13, 14B e 22 conferidos no criativo
+const FORMATO = {"01A": "Imagem", "01B": "Carrossel", "02": "Carrossel", "03": "Carrossel", "04": "Carrossel", "05": "Carrossel", "06": "Carrossel", "07": "Vídeo", "08": "Vídeo", "09": "Carrossel", "10": "Vídeo", "11": "Vídeo", "12": "Vídeo", "13": "Carrossel", "14A": "Vídeo", "14B": "Imagem", "15": "Imagem", "16": "Vídeo", "17": "Carrossel", "18": "Carrossel", "19": "Imagem", "20": "Vídeo", "21": "Carrossel", "22": "Carrossel", "23": "Carrossel", "24": "Vídeo"};
+// data do post: [Post dd.mm] no nome do anúncio; 01A, 01B e 14A obtidos no Instagram; 08, 23 e 24 informados pelo cliente
+const POST = {"01A": "15/09", "01B": "14/08", "02": "14/08", "03": "20/08", "04": "20/08", "05": "18/09", "06": "22/09", "07": "08/09", "08": "01/10", "09": "15/10", "10": "25/09", "11": "06/10", "12": "12/10", "13": "21/10", "14A": "07/10", "14B": "27/10", "15": "11/08", "16": "30/10", "17": "05/11", "18": "06/11", "19": "13/11", "20": "13/11", "21": "25/11", "22": "30/11", "23": "02/12", "24": "04/12"};
+const chip = {r:['IG','#ff7a3d'], f:['FB','#8b5cf6'], t:['TR','#22d3ee']};
+const g = {};
+ADS.forEach(a=>{
+  const x = g[a[0]] || (g[a[0]] = {cod:a[0], camps:{}, v:[0,0,0,0,0,0]});
+  x.camps[a[1]] = true;
+  for(let i=0;i<6;i++) x.v[i] += a[i+2];
+});
+const list = Object.values(g).sort((p,q)=>p.cod.localeCompare(q.cod,'pt-BR',{numeric:true}));
+const cells = v => `<td>${fmtMoney2(v[0])}</td>` + v.slice(1).map(n=>`<td>${fmtNum(n)}</td>`).join('');
+document.querySelector('#adsTable tbody').innerHTML = list.map(x=>`<tr>
+  <td style="color:var(--accent);font-weight:600;">AD ${x.cod}</td>
+  <td class="peca">${TITULOS[x.cod]||''}</td>
+  <td class="fmt">${FORMATO[x.cod]||'—'}</td>
+  <td class="fmt">${POST[x.cod]||'—'}</td>
+  <td>${['r','f','t'].filter(k=>x.camps[k]).map(k=>`<span class="ad-chip" style="color:${chip[k][1]};border-color:${chip[k][1]};">${chip[k][0]}</span>`).join('')}</td>
+  ${cells(x.v)}</tr>`).join('');
+const tot = [0,0,0,0,0,0];
+list.forEach(x=>x.v.forEach((n,i)=>tot[i]+=n));
+document.querySelector('#adsTable tfoot').innerHTML = `<tr><td colspan="5">Total</td>${cells(tot)}</tr>`;
+document.getElementById('adsNote').textContent = list.length + ' anúncios \u00b7 15/09 \u2014 05/12';
+// ---- 19 e 20 - top 3 por rede (mesma base do 18): Instagram = campanhas r (IG) e t (tráfego); Facebook = f
+const THUMBS = ['05','06','08','10','12','14A','15','16','20'];
+const BLOCOS = [
+  {titulo:'Maior investimento', i:0, cor:'#ff7a3d', fmt:fmtMoney2},
+  {titulo:'Mais visualiza\u00e7\u00f5es', i:2, cor:'#3ddc97', fmt:fmtNum},
+  {titulo:'Maior engajamento', i:3, cor:'#22d3ee', fmt:fmtNum}
+];
+const NOMES = ['investimento','impress\u00f5es','visualiza\u00e7\u00f5es','engajamento'];
+function renderTop(id, camps){
+  const g = {};
+  ADS.filter(a=>camps.includes(a[1])).forEach(a=>{
+    const x = g[a[0]] || (g[a[0]] = {cod:a[0], v:[0,0,0,0,0,0]});
+    for(let i=0;i<6;i++) x.v[i] += a[i+2];
+  });
+  const base = Object.values(g);
+  document.getElementById(id).innerHTML = BLOCOS.map(b=>{
+    const top = [...base].sort((p,q)=>q.v[b.i]-p.v[b.i]).slice(0,3);
+    return `<div class="top-title" style="color:${b.cor};">${b.titulo}</div><div class="top-row">` + top.map((x,n)=>`
+      <div class="top-card">
+        <div class="top-thumb">${THUMBS.includes(x.cod)?`<img src="assets/thumbs/ad-${x.cod}.jpg" alt="Capa do AD ${x.cod}">`:''}<span class="top-rank" style="background:${b.cor};">${n+1}\u00ba</span></div>
+        <div class="top-info">
+          <div class="top-cod">AD ${x.cod}</div>
+          <div class="top-name">${TITULOS[x.cod]||''}</div>
+          <div class="top-meta">post ${POST[x.cod]||'\u2014'}</div>
+          <div class="top-value" style="color:${b.cor};">${b.fmt(x.v[b.i])}</div>
+          <div class="top-sub">${[0,2,3].filter(i=>i!==b.i).map(i=>NOMES[i]+': '+(i===0?fmtMoney2(x.v[i]):fmtNum(x.v[i]))).join('<br>')}</div>
+          <span class="top-fmt">${FORMATO[x.cod]||'\u2014'}</span>
+        </div>
+      </div>`).join('') + '</div>';
+  }).join('');
+}
+renderTop('topAdsIG', ['r','t']);
+renderTop('topAdsFB', ['f']);
 })();
 </script>
 </body>
