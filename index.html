@@ -107,6 +107,10 @@
   .top-nav{display:flex;gap:14px;flex-wrap:wrap;margin:-6px 0 26px;}
   .top-nav a{flex:1 1 140px;text-align:center;text-decoration:none;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;font-weight:600;color:var(--accent-2);background:var(--panel);border:1px solid var(--accent-2);border-radius:10px;padding:14px 16px;transition:background .15s,color .15s;}
   .top-nav a:hover,.top-nav a:focus-visible{background:var(--accent-2);color:var(--bg);outline:none;}
+  .budget-row{grid-template-columns:repeat(3,1fr) .75fr;}
+  .budget-row .stage-card:last-child,.stage-card.obj-card{border-color:#555860;} /* orçado total e objetivos: borda 20% mais clara */
+  @media(max-width:900px){.budget-row{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.budget-row{grid-template-columns:1fr;}}
   .to-top{position:fixed;right:22px;bottom:22px;z-index:50;display:flex;align-items:center;gap:8px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;font-weight:600;color:var(--accent);background:var(--panel);border:1.5px solid var(--accent);border-radius:10px;padding:12px 18px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s,background .15s,color .15s;}
   .to-top.show{opacity:1;visibility:visible;transform:none;}
   .to-top:hover,.to-top:focus-visible{background:var(--accent);color:var(--bg);outline:none;}
@@ -125,7 +129,7 @@
         <h1>Performance de Campanhas &mdash; Grupo RBS Neg&oacute;cios</h1>
       </div>
     </div>
-    <div class="period">Per&iacute;odo analisado<br><strong>15 set &mdash; 14 nov 2026</strong><br><span style="color:var(--accent);">Fase 2 (61 dias)</span></div>
+    <div class="period">Per&iacute;odo analisado<br><strong>15 set &mdash; 05 dez 2026</strong><br><span style="color:var(--accent);">Fase 3 (82 dias)</span></div>
   </header>
 
   <nav class="top-nav" aria-label="Navega&ccedil;&atilde;o do relat&oacute;rio">
@@ -170,28 +174,36 @@
       <span class="note">15/09 &mdash; 14/12/2026</span>
     </div>
     <div class="stage-card-row" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:12px;">
-      <div class="stage-card"><div class="label">Instagram &middot; objetivos</div><div class="value accent"><span class="scard-num" style="white-space:normal;">Seguidores e visualiza&ccedil;&otilde;es</span></div></div>
-      <div class="stage-card"><div class="label">Facebook &middot; objetivos</div><div class="value accent"><span class="scard-num" style="white-space:normal;">Visualiza&ccedil;&otilde;es e engajamento</span></div></div>
+      <div class="stage-card obj-card"><div class="label">Instagram &middot; objetivos</div><div class="value accent"><span class="scard-num" style="white-space:normal;text-transform:uppercase;font-weight:400;letter-spacing:.03em;">Seguidores e visualiza&ccedil;&otilde;es</span></div></div>
+      <div class="stage-card obj-card"><div class="label">Facebook &middot; objetivos</div><div class="value accent"><span class="scard-num" style="white-space:normal;text-transform:uppercase;font-weight:400;letter-spacing:.03em;">Visualiza&ccedil;&otilde;es e engajamento</span></div></div>
     </div>
-    <div class="stage-card-row" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
-      <div class="stage-card"><div class="label">M&ecirc;s 1 &middot; 15/09 &ndash; 14/10</div><div class="value"><span class="scard-num accent" style="color:var(--accent);">R$ 1.900,00</span><span class="scard-note">R$ 63/dia</span></div></div>
-      <div class="stage-card"><div class="label">M&ecirc;s 2 &middot; 15/10 &ndash; 14/11</div><div class="value"><span class="scard-num" style="color:var(--accent);">R$ 2.100,00</span><span class="scard-note">R$ 70/dia</span></div></div>
-      <div class="stage-card"><div class="label">M&ecirc;s 3 &middot; 15/11 &ndash; 14/12</div><div class="value"><span class="scard-num" style="color:var(--accent);">R$ 1.900,00</span><span class="scard-note">R$ 63/dia</span></div></div>
+    <div class="stage-card-row budget-row">
+      <div class="stage-card"><div class="label">M&ecirc;s 1 &middot; 15/09 &ndash; 14/10 &middot; <strong style="color:var(--ink);">Valor bruto</strong></div><div class="value"><span class="scard-num accent" style="color:var(--accent);">R$ 1.900,00</span><span class="scard-note">R$ 63/dia</span></div></div>
+      <div class="stage-card"><div class="label">M&ecirc;s 2 &middot; 15/10 &ndash; 14/11 &middot; <strong style="color:var(--ink);">Valor bruto</strong></div><div class="value"><span class="scard-num" style="color:var(--accent);">R$ 2.100,00</span><span class="scard-note">R$ 70/dia</span></div></div>
+      <div class="stage-card"><div class="label">M&ecirc;s 3 &middot; 15/11 &ndash; 14/12 &middot; <strong style="color:var(--ink);">Valor bruto</strong></div><div class="value"><span class="scard-num" style="color:var(--accent);">R$ 1.900,00</span><span class="scard-note">R$ 63/dia</span></div></div>
+      <div class="stage-card"><div class="label">Or&ccedil;ado total &middot; <strong style="color:var(--ink);">Valor bruto</strong></div><div class="value"><span class="scard-num" style="color:var(--accent);">R$ 5.900,00</span></div></div>
+    </div>
+    <div class="stage-card-row budget-row" data-liquido style="margin-top:12px;">
+      <div class="stage-card"><div class="label">M&ecirc;s 1 &middot; 15/09 &ndash; 14/10 &middot; <strong style="color:var(--ink);">Valor l&iacute;quido</strong></div><div class="value"><span class="scard-num" style="color:var(--accent);">R$ 1.668,20</span><span class="scard-note">R$ 55,31/dia</span></div></div>
+      <div class="stage-card"><div class="label">M&ecirc;s 2 &middot; 15/10 &ndash; 14/11 &middot; <strong style="color:var(--ink);">Valor l&iacute;quido</strong></div><div class="value"><span class="scard-num" style="color:var(--accent);">R$ 1.843,80</span><span class="scard-note">R$ 61,46/dia</span></div></div>
+      <div class="stage-card"><div class="label">M&ecirc;s 3 &middot; 15/11 &ndash; 14/12 &middot; <strong style="color:var(--ink);">Valor l&iacute;quido</strong></div><div class="value"><span class="scard-num" style="color:var(--accent);">R$ 1.668,20</span><span class="scard-note">R$ 55,31/dia</span></div></div>
+      <div class="stage-card"><div class="label">Or&ccedil;ado total &middot; <strong style="color:var(--ink);">Valor l&iacute;quido</strong></div><div class="value"><span class="scard-num" style="color:var(--accent);">R$ 5.180,20</span></div></div>
     </div>
     <div style="margin:22px 0 6px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">
         <span style="font-size:11px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;">Linha do tempo &middot; 91 dias de veicula&ccedil;&atilde;o</span>
-        <span style="font-family:var(--mono);font-size:12px;color:var(--ink);"><strong style="color:var(--accent);">61 dias</strong> percorridos &middot; 30 a percorrer &middot; 67,0%</span>
+        <span style="font-family:var(--mono);font-size:12px;color:var(--ink);"><strong style="color:var(--accent);">82 dias</strong> percorridos &middot; 9 a percorrer &middot; 90,1%</span>
       </div>
       <div style="position:relative;height:18px;background:#262a33;border:1px solid #5a6070;border-radius:9px;overflow:hidden;box-sizing:border-box;">
-        <div style="position:absolute;left:0;top:0;bottom:0;width:67.03%;background:var(--accent);"></div>
+        <div style="position:absolute;left:0;top:0;bottom:0;width:90.11%;background:var(--accent);"></div>
         <div style="position:absolute;left:32.97%;top:0;bottom:0;width:1px;background:#5a6070;"></div>
         <div style="position:absolute;left:67.03%;top:0;bottom:0;width:1px;background:#5a6070;"></div>
       </div>
-      <div style="position:relative;height:22px;margin-top:4px;font-family:var(--mono);font-size:10px;color:var(--ink-dim);">
+      <div style="position:relative;height:34px;margin-top:4px;font-family:var(--mono);font-size:10px;color:var(--ink-dim);">
         <span style="position:absolute;left:0;">15/09</span>
         <span style="position:absolute;left:32.97%;transform:translateX(-50%);">14/10</span>
-        <span style="position:absolute;left:67.03%;transform:translateX(-50%);color:var(--accent);">14/11 &middot; relat&oacute;rio</span>
+        <span style="position:absolute;left:67.03%;transform:translateX(-50%);">14/11</span>
+        <span style="position:absolute;left:90.11%;top:15px;transform:translateX(-85%);white-space:nowrap;color:var(--accent);">05/12 &middot; relat&oacute;rio</span>
         <span style="position:absolute;right:0;">14/12</span>
       </div>
       <div style="display:flex;margin-top:2px;font-size:10.5px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.05em;">
@@ -200,18 +212,18 @@
         <div style="width:32.97%;text-align:right;">M&ecirc;s 3 &middot; 30 dias</div>
       </div>
     </div>
-    <div class="foot-note">Or&ccedil;amento planejado (anota&ccedil;&atilde;o do cliente): total de <strong>R$ 5.900,00</strong> em tr&ecirc;s meses de veicula&ccedil;&atilde;o, de 15/09 a 14/12/2026. Linha do tempo posicionada na data final do relat&oacute;rio (14/11/2026): 61 de 91 dias percorridos &mdash; Meses 1 e 2 completos (30 + 31 dias); restam 30 dias (M&ecirc;s 3).</div>
+    <div class="foot-note">Or&ccedil;amento planejado (anota&ccedil;&atilde;o do cliente): total de <strong>R$ 5.900,00</strong> bruto (<strong>R$ 5.180,20</strong> l&iacute;quido) em tr&ecirc;s meses de veicula&ccedil;&atilde;o, de 15/09 a 14/12/2026. Valor l&iacute;quido = valor bruto menos 12,2% de impostos. Linha do tempo posicionada na data final do relat&oacute;rio (05/12/2026): 82 de 91 dias percorridos &mdash; Meses 1 e 2 completos e 21 de 30 dias do M&ecirc;s 3; restam 9 dias.</div>
   </div>
 
   <div class="panel stage-panel" id="sec-orcado">
     <div class="panel-head">
       <h2>2 - Or&ccedil;ado x Realizado</h2>
-      <span class="note">investimento realizado &middot; 15/09 &mdash; 14/11</span>
+      <span class="note">investimento realizado &middot; 15/09 &mdash; 05/12</span>
     </div>
     <div class="stage-card-row" id="budgetCards" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));"></div>
     <div style="margin:22px 0 6px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-        <span style="font-size:11px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;">Investimento realizado x or&ccedil;amento planejado</span>
+        <span style="font-size:11px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;">Investimento realizado x or&ccedil;amento l&iacute;quido</span>
         <span id="budgetSummary" style="font-family:var(--mono);font-size:12px;color:var(--ink);"></span>
       </div>
       <div id="budgetTop" style="position:relative;height:30px;font-family:var(--mono);font-size:10px;"></div>
@@ -229,7 +241,7 @@
   <div class="panel-head" id="sec-metricas" style="margin-bottom:12px;"><h2>3 - Quadro geral de m&eacute;tricas</h2></div>
   <div class="kpi-grid" id="kpiGrid"></div>
   <div class="foot-note" style="margin:-8px 0 24px;">
-    <strong>Alcance e Frequ&ecirc;ncia</strong> do per&iacute;odo = valores reais do Gerenciador: <strong>1.047.304 / 2,04</strong>. Mensal: Set <strong>209.474 / 1,38</strong> &middot; Out <strong>748.070 / 1,81</strong> &middot; Nov <strong>325.000 / 1,53</strong>. Alcance n&atilde;o &eacute; som&aacute;vel: a soma dos meses (1.282.544) fica acima do total do per&iacute;odo (1.047.304, deduplicado).
+    <strong>Alcance e Frequ&ecirc;ncia</strong> do per&iacute;odo = valores reais do Gerenciador: <strong>1.193.775 / 2,21</strong>. Mensal: Set <strong>209.474 / 1,38</strong> &middot; Out <strong>748.070 / 1,81</strong> &middot; Nov <strong>479.229 / 1,83</strong> &middot; Dez <strong>98.570 / 1,16</strong>. Alcance n&atilde;o &eacute; som&aacute;vel: a soma dos meses (1.535.343) fica acima do total do per&iacute;odo (1.193.775, deduplicado).
     "Visualiza&ccedil;&otilde;es" = <code>media_views</code> (vezes que o an&uacute;ncio foi reproduzido ou exibido). "Engajamento" = <code>post_engagement</code> (todas as a&ccedil;&otilde;es nos an&uacute;ncios).
   </div>
 
@@ -339,7 +351,7 @@
       <span class="note">12 m&eacute;tricas</span>
     </div>
     <div id="metricDetailContainer"></div>
-    <div class="foot-note">S&eacute;rie mensal: Set/26 = 15&ndash;30/09 (campanhas 01 e 03) &middot; Out/26 = 01&ndash;31/10 (as 3 campanhas; a 02 de Facebook entrou em 05/10) &middot; Nov/26 = 01&ndash;14/11. Alcance e Frequ&ecirc;ncia mensais = <strong>valores reais do Gerenciador</strong> (Set 209.474 / 1,38 &middot; Out 748.070 / 1,81 &middot; Nov 325.000 / 1,53). Alcance n&atilde;o &eacute; som&aacute;vel: a soma dos meses (1.282.544) fica acima do total do per&iacute;odo (1.047.304, deduplicado).</div>
+    <div class="foot-note">S&eacute;rie mensal: Set/26 = 15&ndash;30/09 (campanhas 01 e 03) &middot; Out/26 = 01&ndash;31/10 (as 3 campanhas; a 02 de Facebook entrou em 05/10) &middot; Nov/26 = 01&ndash;30/11 &middot; Dez/26 = 01&ndash;05/12. Alcance e Frequ&ecirc;ncia mensais = <strong>valores reais do Gerenciador</strong> (Set <strong>209.474 / 1,38</strong> &middot; Out <strong>748.070 / 1,81</strong> &middot; Nov <strong>479.229 / 1,83</strong> &middot; Dez <strong>98.570 / 1,16</strong>). Alcance n&atilde;o &eacute; som&aacute;vel: a soma dos meses (1.535.343) fica acima do total do per&iacute;odo (1.193.775, deduplicado).</div>
   </div>
 
   <div class="panel">
@@ -350,23 +362,23 @@
     <table class="notes-table">
       <tr>
         <td class="nkey">Fonte dos dados</td>
-        <td class="nval">Conector <strong>Meta Ads (MCP)</strong>, dados ao vivo da conta <strong>Grupo RBS (Comunica&ccedil;&atilde;o)</strong> (604645906372904). Recorte: 3 campanhas do perfil <strong>Grupo RBS Neg&oacute;cios</strong>. Per&iacute;odo <strong>15 set &ndash; 14 nov 2026</strong>. Janela de atribui&ccedil;&atilde;o padr&atilde;o: <strong>7 dias clique / 1 dia visualiza&ccedil;&atilde;o</strong>.</td>
+        <td class="nval">Conector <strong>Meta Ads (MCP)</strong>, dados ao vivo da conta <strong>Grupo RBS (Comunica&ccedil;&atilde;o)</strong> (604645906372904). Recorte: 3 campanhas do perfil <strong>Grupo RBS Neg&oacute;cios</strong>. Per&iacute;odo <strong>15 set &ndash; 05 dez 2026</strong>. Janela de atribui&ccedil;&atilde;o padr&atilde;o: <strong>7 dias clique / 1 dia visualiza&ccedil;&atilde;o</strong>.</td>
       </tr>
       <tr>
         <td class="nkey">Objetivos do perfil</td>
-        <td class="nval">Instagram: <strong>seguidores e visualiza&ccedil;&otilde;es</strong>. Facebook: <strong>visualiza&ccedil;&otilde;es e engajamento</strong>. O briefing prev&ecirc; veicula&ccedil;&atilde;o de 15/09 a 14/12; este relat&oacute;rio cobre at&eacute; 14/11 (Fase 2).</td>
+        <td class="nval">Instagram: <strong>seguidores e visualiza&ccedil;&otilde;es</strong>. Facebook: <strong>visualiza&ccedil;&otilde;es e engajamento</strong>. O briefing prev&ecirc; veicula&ccedil;&atilde;o de 15/09 a 14/12; este relat&oacute;rio cobre at&eacute; 05/12 (Fase 3).</td>
       </tr>
       <tr>
         <td class="nkey">Alcance e Frequ&ecirc;ncia</td>
-        <td class="nval">Nas campanhas (blocos 12, 13 e 14) o alcance &eacute; o <strong>valor real da campanha</strong>. No per&iacute;odo: Alcance <strong>1.047.304</strong>, Frequ&ecirc;ncia <strong>2,04</strong> (valores reais do Gerenciador, todas as campanhas juntas). Mensal: Set <strong>209.474</strong> / 1,38 &middot; Out <strong>748.070</strong> / 1,81 &middot; Nov <strong>325.000</strong> / 1,53. <strong>N&atilde;o s&atilde;o som&aacute;veis</strong> &mdash; a soma dos meses (1.282.544) fica acima do total do per&iacute;odo (1.047.304) porque a mesma pessoa &eacute; contada em mais de um m&ecirc;s. Set/26 e Out/26 s&atilde;o meses fechados e n&atilde;o s&atilde;o recalculados.</td>
+        <td class="nval">Nas campanhas (blocos 12, 13 e 14) o alcance &eacute; o <strong>valor real da campanha</strong>. No per&iacute;odo: Alcance <strong>1.193.775</strong>, Frequ&ecirc;ncia <strong>2,21</strong> (valores reais do Gerenciador, todas as campanhas juntas). Mensal: Set <strong>209.474 / 1,38</strong> &middot; Out <strong>748.070 / 1,81</strong> &middot; Nov <strong>479.229 / 1,83</strong> &middot; Dez <strong>98.570 / 1,16</strong>. <strong>N&atilde;o s&atilde;o som&aacute;veis</strong> &mdash; a soma dos meses (1.535.343) fica acima do total do per&iacute;odo (1.193.775) porque a mesma pessoa &eacute; contada em mais de um m&ecirc;s. Meses fechados (Set a Nov) n&atilde;o s&atilde;o recalculados.</td>
       </tr>
       <tr>
         <td class="nkey">Tipos de campanha</td>
-        <td class="nval"><code>[IG] [Reconhecimento]</code> e <code>[FB] [Reconhecimento]</code> &rarr; Reconhecimento (Topo, objetivo OUTCOME_AWARENESS, otimizada por alcance) &middot; <code>[Tr&aacute;fego] Perfil</code> &rarr; Tr&aacute;fego (Meio, objetivo OUTCOME_TRAFFIC, resultado = visualiza&ccedil;&atilde;o de p&aacute;gina de destino). A soma dos 3 tipos = investimento total do recorte (R$ 3.736,04). Impress&otilde;es, cliques, v&iacute;deo e visualiza&ccedil;&otilde;es batem entre a soma por tipo/m&ecirc;s/dia e o total.</td>
+        <td class="nval"><code>[IG] [Reconhecimento]</code> e <code>[FB] [Reconhecimento]</code> &rarr; Reconhecimento (Topo, objetivo OUTCOME_AWARENESS, otimizada por alcance) &middot; <code>[Tr&aacute;fego] Perfil</code> &rarr; Tr&aacute;fego (Meio, objetivo OUTCOME_TRAFFIC, resultado = visualiza&ccedil;&atilde;o de p&aacute;gina de destino). A soma dos 3 tipos = investimento total do recorte (R$ 4.884,61). Impress&otilde;es, cliques, v&iacute;deo e visualiza&ccedil;&otilde;es batem entre a soma por tipo/m&ecirc;s/dia e o total.</td>
       </tr>
       <tr>
         <td class="nkey">CTR (cliques no link)</td>
-        <td class="nval">Cliques no link &divide; impress&otilde;es. Total <strong>0,28%</strong> (Reconhecimento IG 0,12% &middot; Reconhecimento FB &lt;0,01% &middot; Tr&aacute;fego 2,44%). O CTR "todos os cliques" do Gerenciador &eacute; maior (Tr&aacute;fego 2,56%).</td>
+        <td class="nval">Cliques no link &divide; impress&otilde;es. Total <strong>0,32%</strong> (Reconhecimento IG 0,11% &middot; Reconhecimento FB &lt;0,01% &middot; Tr&aacute;fego 2,79%). O CTR "todos os cliques" do Gerenciador &eacute; maior (Tr&aacute;fego 2,91%).</td>
       </tr>
       <tr>
         <td class="nkey">Campanha 02 [FB]</td>
@@ -404,7 +416,7 @@
     <div class="foot-note">Estrutura conforme o briefing do cliente. Nas campanhas 01 e 02 os tr&ecirc;s conjuntos s&atilde;o p&uacute;blicos frios (Aberto, Interesses e Lookalike 1% de engajados IG e FB em 90 dias), com destino ao link do perfil; na 03, o conjunto reune p&uacute;blico morno (engajados IG 90d) e frio (Lookalike 1%) com Advantage+. Todos com faixa et&aacute;ria e geografia [RS]. Na campanha 02 o r&oacute;tulo dos conjuntos &eacute; <code>[FB]</code>.</div>
   </div>
 
-  <footer>Gerado ao vivo pelo conector Meta Ads (MCP) &mdash; conta Grupo RBS (Comunica&ccedil;&atilde;o) (604645906372904) &middot; Grupo RBS Neg&oacute;cios &middot; 15 set &mdash; 14 nov 2026</footer>
+  <footer>Gerado ao vivo pelo conector Meta Ads (MCP) &mdash; conta Grupo RBS (Comunica&ccedil;&atilde;o) (604645906372904) &middot; Grupo RBS Neg&oacute;cios &middot; 15 set &mdash; 05 dez 2026</footer>
 </div>
 
 <script>
@@ -532,21 +544,83 @@ const RAW = [
 ["2026-11-13","f",15.6,10904,10747,1,10614,0,1741,0],
 ["2026-11-14","r",14.48,9524,9366,11,9492,0,183,0],
 ["2026-11-14","t",21.15,2107,1967,39,2100,0,755,28],
-["2026-11-14","f",15.21,11435,10336,1,11085,0,1633,0]
+["2026-11-14","f",15.21,11435,10336,1,11085,0,1633,0],
+["2026-11-15","r",15.46,10589,10147,9,10509,0,377,0],
+["2026-11-15","t",24.61,3186,2915,70,3200,0,1100,51],
+["2026-11-15","f",18.99,14887,14887,0,14477,0,2210,0],
+["2026-11-16","r",14.91,9664,9211,14,9587,0,502,0],
+["2026-11-16","t",44.44,4062,3864,170,3908,0,1561,136],
+["2026-11-16","f",16.39,12786,11778,0,12595,0,763,0],
+["2026-11-17","r",12.98,8302,7962,7,8252,0,424,0],
+["2026-11-17","t",27.36,2750,2588,152,2731,0,951,131],
+["2026-11-17","f",14.22,11103,10614,1,11143,0,46,0],
+["2026-11-18","r",13.07,8044,7806,4,7977,0,374,0],
+["2026-11-18","t",25.91,2376,2129,117,2337,0,883,110],
+["2026-11-18","f",13.75,10329,10012,0,10360,0,86,0],
+["2026-11-19","r",13.22,7903,7456,3,7865,0,311,0],
+["2026-11-19","t",23.85,2507,2290,121,2416,0,906,103],
+["2026-11-19","f",15.55,10932,10606,1,10962,0,165,0],
+["2026-11-20","r",14.71,9069,8711,8,8978,0,439,0],
+["2026-11-20","t",21.6,2249,2084,78,2151,0,816,68],
+["2026-11-20","f",15.77,11992,11165,3,12033,0,82,0],
+["2026-11-21","r",13.54,8779,8453,6,8691,0,407,0],
+["2026-11-21","t",21.01,2414,2245,113,2379,0,856,90],
+["2026-11-21","f",13.69,11506,11262,0,11547,0,67,0],
+["2026-11-22","r",16.35,11152,10719,7,11032,0,473,0],
+["2026-11-22","t",35.41,4152,3859,169,4025,0,1376,139],
+["2026-11-22","f",18.68,16137,15662,1,16186,0,86,0],
+["2026-11-23","r",14.68,9943,9551,7,9884,0,399,0],
+["2026-11-23","t",21.87,2313,2150,109,2255,0,910,86],
+["2026-11-23","f",14.96,12686,11844,2,12562,0,1206,0],
+["2026-11-24","r",12.3,7904,7664,1,7849,0,227,0],
+["2026-11-24","t",34.35,2970,2696,147,2844,0,1140,118],
+["2026-11-24","f",15.54,12785,12708,3,12765,0,641,0],
+["2026-11-25","r",13.02,7859,7480,7,7824,0,336,0],
+["2026-11-25","t",20.08,1719,1664,92,1663,0,665,72],
+["2026-11-25","f",14.99,12104,11285,2,12152,0,103,0],
+["2026-11-26","r",12.18,6826,6733,3,6818,0,283,0],
+["2026-11-26","t",24.59,2150,1983,103,2091,0,713,79],
+["2026-11-26","f",13.82,11189,10399,2,11259,0,170,0],
+["2026-11-27","r",13.35,6735,6674,9,6737,0,257,0],
+["2026-11-27","t",26.07,1829,1739,108,1826,0,618,91],
+["2026-11-27","f",12.98,9113,8752,1,9166,0,147,0],
+["2026-11-28","r",16.01,7889,7696,3,7854,0,242,0],
+["2026-11-28","t",26.31,1835,1709,99,1802,0,619,88],
+["2026-11-28","f",17.46,11772,10944,1,11816,0,123,0],
+["2026-11-29","r",17.58,9603,9451,6,9546,0,278,0],
+["2026-11-29","t",32.29,2648,2412,141,2614,0,918,113],
+["2026-11-29","f",20.26,14762,14037,3,14802,0,146,0],
+["2026-11-30","r",14.74,8636,8636,3,8595,0,247,0],
+["2026-11-30","t",23.17,1995,1942,99,1974,0,655,79],
+["2026-11-30","f",17.2,13823,13347,1,13844,0,162,0],
+["2026-12-01","r",15.39,10675,10548,11,10623,0,236,0],
+["2026-12-01","t",14.73,1727,1652,63,1726,0,643,48],
+["2026-12-01","f",16.48,15224,14521,3,15288,0,117,0],
+["2026-12-02","r",13.28,9835,9593,10,9814,0,96,0],
+["2026-12-02","t",29.25,5698,5202,113,5748,0,1546,85],
+["2026-12-02","f",14.7,14230,13260,2,14281,0,130,0],
+["2026-12-03","r",11.58,8867,8867,8,8859,0,49,0],
+["2026-12-03","t",32.65,5757,5103,110,5913,0,2056,91],
+["2026-12-03","f",11.82,11896,11358,2,11927,0,132,0],
+["2026-12-04","r",11.79,8743,8354,4,8697,0,189,0],
+["2026-12-04","t",28.6,4316,4123,113,4387,0,1503,87],
+["2026-12-04","f",6.95,6406,6226,0,6430,0,70,0],
+["2026-12-05","r",11.83,8699,8699,10,8612,0,222,0],
+["2026-12-05","t",14.25,2337,2108,59,2251,0,704,47]
 ];
 const F = {date:0,camp:1,spend:2,imp:3,reach:4,link:5,views:6,follow:7,eng:8,lpv:9};
 
 // totais por campanha (per&iacute;odo completo, API) e v&iacute;deo mensal (API)
 const CAMP = {
-  r:{key:'r',label:'Reconhecimento · Instagram',short:'Reconhecimento IG',stage:'Topo de Funil',color:'#ff7a3d',reach:599714,freq:1.928139,thruplay:3044,p75:2875,p100:2029,videoPlays:577453,
-     vid:{set:{plays:116364,thru:732,p75:996,p100:733},out:{plays:426478,thru:2137,p75:1685,p100:1182},nov:{plays:34611,thru:175,p75:194,p100:114}}},
-  f:{key:'f',label:'Reconhecimento · Facebook',short:'Reconhecimento FB',stage:'Topo de Funil',color:'#8b5cf6',reach:398698,freq:1.998066,thruplay:16527,p75:15925,p100:10455,videoPlays:495807,
-     vid:{set:{plays:0,thru:0,p75:0,p100:0},out:{plays:394103,thru:13622,p75:10880,p100:7692},nov:{plays:101704,thru:2905,p75:5045,p100:2763}}},
-  t:{key:'t',label:'Tráfego · Perfil Instagram',short:'Tráfego Perfil IG',stage:'Meio de Funil',color:'#22d3ee',reach:106959,freq:1.764068,thruplay:8753,p75:8430,p100:5571,videoPlays:128882,
-     vid:{set:{plays:34725,thru:1997,p75:2793,p100:1980},out:{plays:61380,thru:4473,p75:4591,p100:2916},nov:{plays:32777,thru:2283,p75:1046,p100:675}}}
+  r:{key:'r',label:'Reconhecimento · Instagram',short:'Reconhecimento IG',stage:'Topo de Funil',color:'#ff7a3d',reach:652668,freq:2.056249,thruplay:3569,p75:3023,p100:2117,videoPlays:719350,
+     vid:{set:{plays:116364,thru:732,p75:996,p100:733},out:{plays:426478,thru:2137,p75:1685,p100:1182},nov:{plays:159665,thru:647,p75:301,p100:183},dez:{plays:16843,thru:53,p75:41,p100:19}}},
+  f:{key:'f',label:'Reconhecimento · Facebook',short:'Reconhecimento FB',stage:'Topo de Funil',color:'#8b5cf6',reach:487000,freq:2.14022,thruplay:17091,p75:16891,p100:10986,videoPlays:511681,
+     vid:{set:{plays:0,thru:0,p75:0,p100:0},out:{plays:394103,thru:13622,p75:10880,p100:7692},nov:{plays:117496,thru:3456,p75:5993,p100:3281},dez:{plays:82,thru:13,p75:18,p100:13}}},
+  t:{key:'t',label:'Tráfego · Perfil Instagram',short:'Tráfego Perfil IG',stage:'Meio de Funil',color:'#22d3ee',reach:130458,freq:1.913819,thruplay:10874,p75:9515,p100:6350,videoPlays:173937,
+     vid:{set:{plays:34725,thru:1997,p75:2793,p100:1980},out:{plays:61380,thru:4473,p75:4591,p100:2916},nov:{plays:65518,thru:3633,p75:1380,p100:885},dez:{plays:12314,thru:771,p75:751,p100:569}}}
 };
-const REACH_CFG = {periodo:{reach:1047304,freq:2.04}, set:{reach:209474,freq:1.38}, out:{reach:748070,freq:1.81}, nov:{reach:325000,freq:1.53}}; // reais do Gerenciador; null = a confirmar (usa soma das campanhas, marcado com *)
-const REACH_APPROX = {out:398730+66949+318232, nov:148557+25098+155994}; // soma do alcance das campanhas no m\u00eas
+const REACH_CFG = {periodo:{reach:1193775,freq:2.21}, set:{reach:209474,freq:1.38}, out:{reach:748070,freq:1.81}, nov:{reach:479229,freq:1.83}, dez:{reach:98570,freq:1.16}}; // reais do Gerenciador; null = a confirmar (usa soma das campanhas, marcado com *)
+const REACH_APPROX = {out:398730+66949+318232, nov:211014+46466+241000, dez:40226+16047+42753}; // soma do alcance das campanhas no m\u00eas
 
 function agg(rows){
   const o={spend:0,imp:0,link:0,views:0,follow:0,eng:0,lpv:0};
@@ -558,9 +632,9 @@ const types = ['r','f','t'].map(k=>{
   return Object.assign({}, c, a, {cpm:a.spend/a.imp*1000});
 });
 const T = k => types.find(x=>x.key===k);
-const monthRows = [RAW.filter(r=>r[F.date]<'2026-10-01'), RAW.filter(r=>r[F.date]>='2026-10-01'&&r[F.date]<'2026-11-01'), RAW.filter(r=>r[F.date]>='2026-11-01')];
-const months = ['Set/26','Out/26','Nov/26'];
-const mkeys = ['set','out','nov'];
+const monthRows = [RAW.filter(r=>r[F.date]<'2026-10-01'), RAW.filter(r=>r[F.date]>='2026-10-01'&&r[F.date]<'2026-11-01'), RAW.filter(r=>r[F.date]>='2026-11-01'&&r[F.date]<'2026-12-01'), RAW.filter(r=>r[F.date]>='2026-12-01')];
+const months = ['Set/26','Out/26','Nov/26','Dez/26'];
+const mkeys = ['set','out','nov','dez'];
 const M = monthRows.map((rows,i)=>{
   const a=agg(rows); const mk=mkeys[i];
   const reach = REACH_CFG[mk].reach!=null ? REACH_CFG[mk].reach : REACH_APPROX[mk];
@@ -578,7 +652,7 @@ const t = (()=>{
 const dayMap = {};
 RAW.forEach(r=>{const d=dayMap[r[F.date]]||(dayMap[r[F.date]]={imp:0,link:0,lpv:0,spend:0,views:0});d.imp+=r[F.imp];d.link+=r[F.link];d.lpv+=r[F.lpv];d.spend+=r[F.spend];d.views+=r[F.views];});
 const daily = [];
-for(let d=new Date('2026-09-15T12:00:00Z'); d<=new Date('2026-11-14T12:00:00Z'); d.setUTCDate(d.getUTCDate()+1)){
+for(let d=new Date('2026-09-15T12:00:00Z'); d<=new Date('2026-12-05T12:00:00Z'); d.setUTCDate(d.getUTCDate()+1)){
   const k=d.toISOString().slice(0,10); const v=dayMap[k]||{imp:0,link:0,lpv:0,spend:0,views:0};
   daily.push({Day:k, Impressions:v.imp, LinkClicks:v.link, LPV:v.lpv, Spend:Math.round(v.spend*100)/100, Views:v.views});
 }
@@ -845,7 +919,7 @@ stageCards.forEach((cards,i)=>{
 const fq = v => v.toFixed(2).replace('.',',');
 document.getElementById('stageFoot0').innerHTML =
   'Frequência ' + fq(r_.freq) + ' · ThruPlays ' + fmtNum(r_.thruplay) + ' · Vídeo 75% ' + fmtNum(r_.p75) + ' · Vídeo 100% ' + fmtNum(r_.p100) + ' · Cliques no link ' + fmtNum(r_.link) +
-  '. Campanha <code>01 | [IG] [Reconhecimento] Grupo_RBS_Negócios</code> (objetivo Reconhecimento, otimizada por alcance; ativa). Alcance = valor real da campanha. Resultado do Gerenciador: 599.714 pessoas alcançadas a R$ 2,48 cada mil.';
+  '. Campanha <code>01 | [IG] [Reconhecimento] Grupo_RBS_Negócios</code> (objetivo Reconhecimento, otimizada por alcance; ativa). Alcance = valor real da campanha. Resultado do Gerenciador: 652.668 pessoas alcançadas a R$ 2,72 cada mil.';
 document.getElementById('stageFoot1').innerHTML =
   'Frequência ' + fq(f_.freq) + ' · ThruPlays ' + fmtNum(f_.thruplay) + ' · Vídeo 75% ' + fmtNum(f_.p75) + ' · Vídeo 100% ' + fmtNum(f_.p100) + ' · Cliques no link ' + fmtNum(f_.link) +
   '. Campanha <code>02 | [FB] [Reconhecimento] Grupo_RBS_Negócios</code> (objetivo Reconhecimento; começou em 05/10/2026, entrega desde 06/10; ativa). Alcance = valor real da campanha. Objetivo do Facebook: visualizações e engajamento.';
@@ -855,35 +929,40 @@ document.getElementById('stageFoot2').innerHTML =
 
 // ---- 2 - or\u00e7ado x realizado ----
 (function(){
-  const budget = [1900,2100,1900], total = budget.reduce((a,b)=>a+b,0);
-  const cut = '2026-10-14'; // fim do M\u00eas 1 (15/09\u201314/10); M\u00eas 2 = 15/10\u201314/11
-  const realM = [agg(RAW.filter(r=>r[F.date]<=cut)).spend, agg(RAW.filter(r=>r[F.date]>cut)).spend];
-  const real = t.spend, planToDate = budget[0]+budget[1];
+  const bruto = [1900,2100,1900], IMPOSTOS = 0.122;
+  const budget = bruto.map(v=>Math.round(v*(1-IMPOSTOS)*100)/100); // líquido: o gasto do Gerenciador não inclui impostos
+  const total = Math.round(budget.reduce((a,b)=>a+b,0)*100)/100;
+  const cut1 = '2026-10-14', cut2 = '2026-11-14'; // M\u00eas 1: 15/09\u201314/10 \u00b7 M\u00eas 2: 15/10\u201314/11 \u00b7 M\u00eas 3: 15/11\u201314/12
+  const diasM3 = 21, totalDias = 82;
+  const realM = [agg(RAW.filter(r=>r[F.date]<=cut1)).spend, agg(RAW.filter(r=>r[F.date]>cut1&&r[F.date]<=cut2)).spend, agg(RAW.filter(r=>r[F.date]>cut2)).spend];
+  const planM3 = budget[2]*diasM3/30; // proporcional aos dias do M\u00eas 3 j\u00e1 corridos
+  const real = t.spend, planToDate = budget[0]+budget[1]+planM3;
   const pctTotal = real/total*100, pctToDate = real/planToDate*100;
   const pf = v => v.toFixed(1).replace('.',',')+'%';
   const cards = [
-    {label:'Planejado (3 meses)', value:fmtMoney2(total)},
-    {label:'Realizado \u00b7 15/09 \u2013 14/11', value:fmtMoney2(real)},
+    {label:'Planejado l\u00edquido (3 meses)', value:fmtMoney2(total)},
+    {label:'Realizado \u00b7 15/09 \u2013 05/12', value:fmtMoney2(real)},
     {label:'Realizado \u00f7 planejado total', value:pf(pctTotal)},
-    {label:'Meses 1 e 2 \u00b7 realizado \u00f7 planejado', value:pf(pctToDate)}
+    {label:'At\u00e9 05/12 \u00b7 realizado \u00f7 planejado', value:pf(pctToDate)}
   ];
   document.getElementById('budgetCards').innerHTML = cards.map((c,j)=>`
     <div class="stage-card"><div class="label">${c.label}</div><div class="value ${j===0?'accent':(j===1?'green':'')}"><span class="scard-num">${c.value}</span></div></div>`).join('');
   document.getElementById('budgetSummary').innerHTML = '<strong style="color:var(--accent-2);">'+fmtMoney2(real)+'</strong> realizados &middot; '+fmtMoney2(total-real)+' a investir &middot; '+pf(pctTotal);
   const seg = budget.map(b=>b/total*100);
-  const b1 = seg[0], b2 = seg[0]+seg[1];
+  const b1 = seg[0], b2 = seg[0]+seg[1], bd = planToDate/total*100;
   document.getElementById('budgetFill').style.width = pctTotal+'%';
   document.getElementById('budgetDiv1').style.left = b1+'%';
   document.getElementById('budgetDiv2').style.left = b2+'%';
   document.getElementById('budgetTop').innerHTML =
-    '<div style="position:absolute;left:'+b2+'%;transform:translateX(-50%);bottom:7px;white-space:nowrap;color:var(--ink);text-align:center;">Planejado at\u00e9 14/11 \u00b7 <strong>'+fmtMoney2(planToDate)+'</strong></div>'+
-    '<div style="position:absolute;left:'+b2+'%;bottom:0;height:7px;width:1px;background:var(--ink);"></div>';
+    '<div style="position:absolute;left:'+bd+'%;transform:translateX(-85%);bottom:7px;white-space:nowrap;color:var(--ink);">Planejado l\u00edquido at\u00e9 05/12 \u00b7 <strong>'+fmtMoney2(planToDate)+'</strong></div>'+
+    '<div style="position:absolute;left:'+bd+'%;bottom:0;height:7px;width:1px;background:var(--ink);"></div>';
   document.getElementById('budgetTicks').innerHTML =
     '<span style="position:absolute;left:0;">R$ 0</span>'+
-    '<span style="position:absolute;left:'+pctTotal+'%;transform:translateX(-50%);color:var(--accent-2);">'+fmtMoney2(real)+'</span>'+
+    '<span style="position:absolute;left:'+pctTotal+'%;transform:translateX(-70%);color:var(--accent-2);">'+fmtMoney2(real)+'</span>'+
     '<span style="position:absolute;right:0;">'+fmtMoney(total)+'</span>';
   document.getElementById('budgetMonths').innerHTML = budget.map((b,i)=>'<div style="width:'+seg[i]+'%;text-align:center;">M\u00eas '+(i+1)+' \u00b7 '+fmtMoney(b)+'</div>').join('');
-  document.getElementById('budgetFoot').innerHTML = 'Or\u00e7amento planejado: M\u00eas 1 (15/09\u201314/10) '+fmtMoney2(budget[0])+' \u00b7 M\u00eas 2 (15/10\u201314/11) '+fmtMoney2(budget[1])+' \u00b7 M\u00eas 3 (15/11\u201314/12) '+fmtMoney2(budget[2])+'. Realizado = investimento das 3 campanhas no per\u00edodo do relat\u00f3rio (15/09\u201314/11), que coincide com os Meses 1 e 2 completos: <strong>M\u00eas 1</strong> '+fmtMoney2(realM[0])+' de '+fmtMoney2(budget[0])+' ('+pf(realM[0]/budget[0]*100)+') \u00b7 <strong>M\u00eas 2</strong> '+fmtMoney2(realM[1])+' de '+fmtMoney2(budget[1])+' ('+pf(realM[1]/budget[1]*100)+'). Acumulado: '+pf(pctToDate)+' do planejado at\u00e9 14/11 ('+fmtMoney2(planToDate-real)+' abaixo; m\u00e9dia de '+fmtMoney2(real/61)+'/dia em 61 dias). A barra tem os meses na propor\u00e7\u00e3o do or\u00e7amento de cada um.';
+  const dif = real - planToDate, resta = total - real;
+  document.getElementById('budgetFoot').innerHTML = 'Compara\u00e7\u00e3o pelo <strong>valor l\u00edquido</strong> (bruto menos 12,2% de impostos), porque o gasto do Gerenciador n\u00e3o inclui impostos. Or\u00e7amento l\u00edquido: M\u00eas 1 (15/09\u201314/10) '+fmtMoney2(budget[0])+' \u00b7 M\u00eas 2 (15/10\u201314/11) '+fmtMoney2(budget[1])+' \u00b7 M\u00eas 3 (15/11\u201314/12) '+fmtMoney2(budget[2])+'. Realizado: <strong>M\u00eas 1</strong> '+fmtMoney2(realM[0])+' ('+pf(realM[0]/budget[0]*100)+') \u00b7 <strong>M\u00eas 2</strong> '+fmtMoney2(realM[1])+' ('+pf(realM[1]/budget[1]*100)+') \u00b7 <strong>M\u00eas 3 parcial</strong> '+fmtMoney2(realM[2])+' de '+fmtMoney2(planM3)+' proporcionais a '+diasM3+' de 30 dias ('+pf(realM[2]/planM3*100)+'). Planejado at\u00e9 05/12 = Meses 1 e 2 + parte proporcional do M\u00eas 3; realizado = '+pf(pctToDate)+' ('+fmtMoney2(Math.abs(dif))+(dif>0?' acima':' abaixo')+'; m\u00e9dia de '+fmtMoney2(real/totalDias)+'/dia em '+totalDias+' dias). Saldo l\u00edquido at\u00e9 14/12: '+fmtMoney2(resta)+' para 9 dias ('+fmtMoney2(resta/9)+'/dia). A barra tem os meses na propor\u00e7\u00e3o do or\u00e7amento de cada um.';
 })();
 </script>
 <button type="button" class="to-top" id="toTop" aria-label="Voltar para o topo">&uarr; Voltar para o topo</button>
