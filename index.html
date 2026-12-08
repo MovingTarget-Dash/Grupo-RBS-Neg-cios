@@ -113,6 +113,9 @@
   #adsTable td{padding:8px 8px;white-space:nowrap;}
   #adsTable td.peca{white-space:normal;font-family:var(--sans);font-weight:500;min-width:200px;}
   #adsTable th:nth-child(n+6),#adsTable td:nth-child(n+6){text-align:right;}
+  #adsTable tbody td{padding-top:11px;padding-bottom:11px;border-bottom:1px solid #343945;}
+  #adsTable tbody tr:nth-child(even) td{background:#20242c;}
+  .ad-datas{display:block;margin-top:3px;font-weight:300;font-size:10px;color:var(--ink-dim);font-family:var(--mono);}
   #adsTable td.fmt{color:#fff;font-size:10.5px;font-family:var(--sans);}
   #adsTable tfoot td:first-child{text-align:left;}
   #adsTable tfoot td:nth-child(n+2){text-align:right;}
@@ -464,7 +467,7 @@
         <tfoot></tfoot>
       </table>
     </div>
-    <div class="foot-note">An&uacute;ncios com o mesmo c&oacute;digo (AD 01, AD 02&hellip;) s&atilde;o somados em uma linha, reunindo todos os conjuntos e as 3 campanhas (IG = Reconhecimento Instagram &middot; FB = Reconhecimento Facebook &middot; TR = Tr&aacute;fego). S&oacute; aparecem an&uacute;ncios com investimento no per&iacute;odo. Alcance n&atilde;o aparece porque n&atilde;o &eacute; som&aacute;vel entre an&uacute;ncios. Formato conforme o prefixo do nome do an&uacute;ncio (V_ = v&iacute;deo, C_ = carrossel, IMG_ = imagem); AD 01A, AD 13, AD 14B, AD 15 e AD 22 foram conferidos no criativo. "Post" = data da publica&ccedil;&atilde;o.</div>
+    <div class="foot-note">An&uacute;ncios com o mesmo c&oacute;digo (AD 01, AD 02&hellip;) s&atilde;o somados em uma linha, reunindo todos os conjuntos e as 3 campanhas (IG = Reconhecimento Instagram &middot; FB = Reconhecimento Facebook &middot; TR = Tr&aacute;fego). S&oacute; aparecem an&uacute;ncios com investimento no per&iacute;odo. Alcance n&atilde;o aparece porque n&atilde;o &eacute; som&aacute;vel entre an&uacute;ncios. Formato conforme o prefixo do nome do an&uacute;ncio (V_ = v&iacute;deo, C_ = carrossel, IMG_ = imagem); AD 01A, AD 13, AD 14B, AD 15 e AD 22 foram conferidos no criativo. "Post" = data da publica&ccedil;&atilde;o. Abaixo do nome, entre par&ecirc;nteses, o primeiro e o &uacute;ltimo dia com impress&otilde;es (pode haver dias sem entrega no intervalo). An&uacute;ncios ainda ativos mostram s&oacute; a data inicial e "ativo".</div>
   </div>
 
   <div class="panel stage-panel" id="sec-top-ig">
@@ -1132,6 +1135,10 @@ const TITULOS = {"01A": "Dia do Cliente (teste)", "01B": "Campanhas e notícias"
 const FORMATO = {"01A": "Imagem", "01B": "Carrossel", "02": "Carrossel", "03": "Carrossel", "04": "Carrossel", "05": "Carrossel", "06": "Carrossel", "07": "Vídeo", "08": "Vídeo", "09": "Carrossel", "10": "Vídeo", "11": "Vídeo", "12": "Vídeo", "13": "Carrossel", "14A": "Vídeo", "14B": "Imagem", "15": "Imagem", "16": "Vídeo", "17": "Carrossel", "18": "Carrossel", "19": "Imagem", "20": "Vídeo", "21": "Carrossel", "22": "Carrossel", "23": "Carrossel", "24": "Vídeo"};
 // data do post: [Post dd.mm] no nome do anúncio; 01A, 01B e 14A obtidos no Instagram; 08, 23 e 24 informados pelo cliente
 const POST = {"01A": "15/09", "01B": "14/08", "02": "14/08", "03": "20/08", "04": "20/08", "05": "18/09", "06": "22/09", "07": "08/09", "08": "01/10", "09": "15/10", "10": "25/09", "11": "06/10", "12": "12/10", "13": "21/10", "14A": "07/10", "14B": "27/10", "15": "11/08", "16": "30/10", "17": "05/11", "18": "06/11", "19": "13/11", "20": "13/11", "21": "25/11", "22": "30/11", "23": "02/12", "24": "04/12"};
+// primeiro e último dia com impressões (dd.mm - dd.mm)
+const DATAS = {"01A": "15.09 - 16.09", "01B": "16.09 - 27.09", "02": "16.09 - 27.09", "03": "16.09 - 18.09", "04": "16.09 - 18.09", "05": "18.09 - 13.10", "06": "22.09 - 13.10", "07": "29.09 - 15.10", "08": "06.10 - 31.10", "09": "15.10 - 05.11", "10": "06.10 - 15.10", "11": "15.10 - 21.10", "12": "15.10 - 22.10", "13": "21.10 - 06.11", "14A": "22.10 - 04.12", "14B": "31.10 - 06.11", "15": "22.10 - 04.12", "16": "31.10 - 25.11", "17": "06.11 - 25.11", "18": "06.11 - 16.11", "19": "16.11 - 04.12", "20": "16.11 - 01.12", "21": "25.11 - 01.12", "22": "01.12 - 04.12", "23": "04.12 - 05.12", "24": "04.12 - 05.12"};
+// anúncios ainda ativos na conta (consultado em 08/12): mostra só a data inicial
+const ATIVOS = ['23','24'];
 const chip = {r:['IG','#ff7a3d'], f:['FB','#8b5cf6'], t:['TR','#22d3ee']};
 const g = {};
 ADS.forEach(a=>{
@@ -1143,7 +1150,7 @@ const list = Object.values(g).sort((p,q)=>p.cod.localeCompare(q.cod,'pt-BR',{num
 const cells = v => `<td>${fmtMoney2(v[0])}</td>` + v.slice(1).map(n=>`<td>${fmtNum(n)}</td>`).join('');
 document.querySelector('#adsTable tbody').innerHTML = list.map(x=>`<tr>
   <td style="color:var(--accent);font-weight:600;">AD ${x.cod}</td>
-  <td class="peca">${TITULOS[x.cod]||''}</td>
+  <td class="peca">${TITULOS[x.cod]||''}<span class="ad-datas">${DATAS[x.cod]?'('+(ATIVOS.includes(x.cod)?DATAS[x.cod].split(' - ')[0]+' - ativo':DATAS[x.cod])+')':''}</span></td>
   <td class="fmt">${FORMATO[x.cod]||'—'}</td>
   <td class="fmt">${POST[x.cod]||'—'}</td>
   <td>${['r','f','t'].filter(k=>x.camps[k]).map(k=>`<span class="ad-chip" style="color:${chip[k][1]};border-color:${chip[k][1]};">${chip[k][0]}</span>`).join('')}</td>
