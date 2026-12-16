@@ -166,9 +166,9 @@
     <a href="#sec-tipos">Tipos de campanhas</a>
     <a href="#sec-detalhe">M&eacute;tricas</a>
     <a href="#sec-estrutura">Estrutura e p&uacute;blicos</a>
-    <a href="#sec-anuncios">An&uacute;ncios do per&iacute;odo</a>
     <a href="#sec-top-ig">Top 3 Instagram</a>
     <a href="#sec-top-fb">Top 3 Facebook</a>
+    <a href="#sec-anuncios">An&uacute;ncios do per&iacute;odo</a>
   </nav>
 
   <div class="panel">
@@ -251,7 +251,7 @@
         <div style="width:32.97%;text-align:right;">M&ecirc;s 3 &middot; 30 dias</div>
       </div>
     </div>
-    <div class="foot-note">Or&ccedil;amento planejado (anota&ccedil;&atilde;o do cliente): total de <strong>R$ 5.900,00</strong> bruto (<strong>R$ 5.180,20</strong> l&iacute;quido) em tr&ecirc;s meses de veicula&ccedil;&atilde;o, de 15/09 a 14/12/2026. Valor l&iacute;quido = valor bruto menos 12,2% de impostos. Os 91 dias planejados foram conclu&iacute;dos em 14/12; a veicula&ccedil;&atilde;o teve ainda entrega em 15/12 e foi encerrada (campanhas pausadas). Per&iacute;odo do relat&oacute;rio: 92 dias.</div>
+    <div class="foot-note" style="margin-top:20px;padding-top:14px;border-top:1px solid #3a3f4a;">Or&ccedil;amento planejado (anota&ccedil;&atilde;o do cliente): total de <strong>R$ 5.900,00</strong> bruto (<strong>R$ 5.180,20</strong> l&iacute;quido) em tr&ecirc;s meses de veicula&ccedil;&atilde;o, de 15/09 a 14/12/2026. Valor l&iacute;quido = valor bruto menos 12,2% de impostos. Os 91 dias planejados foram conclu&iacute;dos em 14/12; a veicula&ccedil;&atilde;o teve ainda entrega em 15/12 e foi encerrada (campanhas pausadas). Per&iacute;odo do relat&oacute;rio: 92 dias.</div>
   </div>
 
   <div class="panel stage-panel" id="sec-orcado">
@@ -265,15 +265,15 @@
         <span style="font-size:11px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;">Investimento realizado x or&ccedil;amento l&iacute;quido</span>
         <span id="budgetSummary" style="font-family:var(--mono);font-size:12px;color:var(--ink);"></span>
       </div>
-      <div id="budgetTop" style="display:flex;margin-bottom:6px;font-family:var(--mono);text-align:center;"></div>
+      <div id="budgetTop" style="display:flex;margin:14px 0 10px;padding-top:18px;border-top:1px solid #3a3f4a;font-family:var(--mono);text-align:center;"></div>
       <div style="position:relative;height:18px;background:#262a33;border:1px solid #5a6070;border-radius:9px;overflow:hidden;box-sizing:border-box;">
         <div id="budgetFill" style="position:absolute;left:0;top:0;bottom:0;background:var(--accent-2);"></div>
         <div id="budgetDiv1" style="position:absolute;top:0;bottom:0;width:1px;background:#5a6070;"></div>
         <div id="budgetDiv2" style="position:absolute;top:0;bottom:0;width:1px;background:#5a6070;"></div>
       </div>
-      <div id="budgetMonths" style="display:flex;margin-top:6px;font-family:var(--mono);text-align:center;"></div>
+      <div id="budgetMonths" style="display:flex;margin:10px 0 6px;font-family:var(--mono);text-align:center;"></div>
     </div>
-    <div class="foot-note" id="budgetFoot"></div>
+    <div class="foot-note" id="budgetFoot" style="margin-top:20px;padding-top:14px;border-top:1px solid #3a3f4a;"></div>
   </div>
 
   <div class="panel-head" id="sec-metricas" style="margin-bottom:12px;"><h2>3 - Quadro geral de m&eacute;tricas</h2></div>
@@ -454,9 +454,27 @@
     <div class="foot-note">Estrutura conforme o briefing do cliente. Nas campanhas 01 e 02 os tr&ecirc;s conjuntos s&atilde;o p&uacute;blicos frios (Aberto, Interesses e Lookalike 1% de engajados IG e FB em 90 dias), com destino ao link do perfil; na 03, o conjunto reune p&uacute;blico morno (engajados IG 90d) e frio (Lookalike 1%) com Advantage+. Todos com faixa et&aacute;ria e geografia [RS]. Na campanha 02 o r&oacute;tulo dos conjuntos &eacute; <code>[FB]</code>.</div>
   </div>
 
+  <div class="panel stage-panel" id="sec-top-ig">
+    <div class="panel-head">
+      <h2>18 - Top 3 an&uacute;ncios &middot; Instagram</h2>
+      <span class="note">investimento &middot; visualiza&ccedil;&otilde;es &middot; engajamento</span>
+    </div>
+    <div id="topAdsIG"></div>
+    <div class="foot-note">S&oacute; a veicula&ccedil;&atilde;o no Instagram: campanhas 01 (Reconhecimento IG) e 03 (Tr&aacute;fego para o perfil). Ranking a partir da mesma base do container 20 (an&uacute;ncios somados por c&oacute;digo, 15/09 a 15/12). A imagem &eacute; a capa do post/an&uacute;ncio.</div>
+  </div>
+
+  <div class="panel stage-panel" id="sec-top-fb">
+    <div class="panel-head">
+      <h2>19 - Top 3 an&uacute;ncios &middot; Facebook</h2>
+      <span class="note">investimento &middot; visualiza&ccedil;&otilde;es &middot; engajamento</span>
+    </div>
+    <div id="topAdsFB"></div>
+    <div class="foot-note">S&oacute; a veicula&ccedil;&atilde;o no Facebook: campanha 02 (Reconhecimento FB), que teve 7 an&uacute;ncios no per&iacute;odo. Ranking a partir da mesma base do container 20 (an&uacute;ncios somados por c&oacute;digo, 15/09 a 15/12). A imagem &eacute; a capa do post/an&uacute;ncio.</div>
+  </div>
+
   <div class="panel stage-panel" id="sec-anuncios">
     <div class="panel-head">
-      <h2>18 - An&uacute;ncios do per&iacute;odo</h2>
+      <h2>20 - An&uacute;ncios do per&iacute;odo</h2>
       <span class="note" id="adsNote"></span>
     </div>
     <div style="overflow-x:auto;">
@@ -467,24 +485,6 @@
       </table>
     </div>
     <div class="foot-note">An&uacute;ncios com o mesmo c&oacute;digo (AD 01, AD 02&hellip;) s&atilde;o somados em uma linha, reunindo todos os conjuntos e as 3 campanhas (IG = Reconhecimento Instagram &middot; FB = Reconhecimento Facebook &middot; TR = Tr&aacute;fego). S&oacute; aparecem an&uacute;ncios com investimento no per&iacute;odo. Alcance n&atilde;o aparece porque n&atilde;o &eacute; som&aacute;vel entre an&uacute;ncios. Formato conforme o prefixo do nome do an&uacute;ncio (V_ = v&iacute;deo, C_ = carrossel, IMG_ = imagem); AD 01A, AD 13, AD 14B, AD 15 e AD 22 foram conferidos no criativo. "Post" = data da publica&ccedil;&atilde;o. Abaixo do nome, entre par&ecirc;nteses, o primeiro e o &uacute;ltimo dia com impress&otilde;es (pode haver dias sem entrega no intervalo). An&uacute;ncios ainda ativos mostram s&oacute; a data inicial e "ativo".</div>
-  </div>
-
-  <div class="panel stage-panel" id="sec-top-ig">
-    <div class="panel-head">
-      <h2>19 - Top 3 an&uacute;ncios &middot; Instagram</h2>
-      <span class="note">investimento &middot; visualiza&ccedil;&otilde;es &middot; engajamento</span>
-    </div>
-    <div id="topAdsIG"></div>
-    <div class="foot-note">S&oacute; a veicula&ccedil;&atilde;o no Instagram: campanhas 01 (Reconhecimento IG) e 03 (Tr&aacute;fego para o perfil). Ranking a partir da mesma base do container 18 (an&uacute;ncios somados por c&oacute;digo, 15/09 a 15/12). A imagem &eacute; a capa do post/an&uacute;ncio.</div>
-  </div>
-
-  <div class="panel stage-panel" id="sec-top-fb">
-    <div class="panel-head">
-      <h2>20 - Top 3 an&uacute;ncios &middot; Facebook</h2>
-      <span class="note">investimento &middot; visualiza&ccedil;&otilde;es &middot; engajamento</span>
-    </div>
-    <div id="topAdsFB"></div>
-    <div class="foot-note">S&oacute; a veicula&ccedil;&atilde;o no Facebook: campanha 02 (Reconhecimento FB), que teve 7 an&uacute;ncios no per&iacute;odo. Ranking a partir da mesma base do container 18 (an&uacute;ncios somados por c&oacute;digo, 15/09 a 15/12). A imagem &eacute; a capa do post/an&uacute;ncio.</div>
   </div>
 
   <footer>Gerado ao vivo pelo conector Meta Ads (MCP) &mdash; conta Grupo RBS (Comunica&ccedil;&atilde;o) (604645906372904) &middot; Grupo RBS Neg&oacute;cios &middot; 15 set &mdash; 15 dez 2026</footer>
@@ -1054,10 +1054,10 @@ document.getElementById('stageFoot2').innerHTML =
   document.getElementById('budgetFill').style.width = Math.min(pctTotal,100)+'%';
   document.getElementById('budgetDiv1').style.left = b1+'%';
   document.getElementById('budgetDiv2').style.left = b2+'%';
-  const lab = txt => '<div style="font-size:9.5px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.05em;">'+txt+'</div>';
-  const val = (v,c) => '<div style="font-size:12px;font-weight:600;color:'+c+';">'+fmtMoney2(v)+'</div>';
-  document.getElementById('budgetTop').innerHTML = budget.map((b,i)=>'<div style="width:'+seg[i]+'%;">'+lab('M\u00eas '+(i+1)+' \u00b7 or\u00e7ado')+val(b,'var(--accent)')+'</div>').join('');
-  document.getElementById('budgetMonths').innerHTML = budget.map((b,i)=>'<div style="width:'+seg[i]+'%;">'+lab('M\u00eas '+(i+1)+' \u00b7 realizado')+val(realM[i],'var(--accent-2)')+'<div style="font-size:10.5px;color:var(--ink);">'+pf(realM[i]/b*100)+' do or\u00e7ado</div></div>').join('');
+  const lab = txt => '<div style="font-size:9.5px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;">'+txt+'</div>';
+  const val = (v,c,w) => '<div style="font-size:12px;font-weight:'+(w||600)+';color:'+c+';">'+fmtMoney2(v)+'</div>';
+  document.getElementById('budgetTop').innerHTML = budget.map((b,i)=>'<div style="width:'+seg[i]+'%;">'+lab('M\u00eas '+(i+1)+' \u00b7 or\u00e7ado')+val(b,'var(--accent)')+'<div style="font-size:10.5px;margin-top:6px;color:var(--ink);">'+fmtMoney2([55.31,61.46,55.31][i])+'/dia previsto</div></div>').join('');
+  document.getElementById('budgetMonths').innerHTML = budget.map((b,i)=>'<div style="width:'+seg[i]+'%;">'+lab('M\u00eas '+(i+1)+' \u00b7 realizado')+(realM[i]>b ? val(realM[i],'#ff5c5c',400) : val(realM[i],'var(--accent-2)'))+'<div style="font-size:10.5px;color:var(--ink);margin-top:6px;">'+pf(realM[i]/b*100)+' do or\u00e7ado</div><div style="font-size:10.5px;margin-top:6px;font-weight:'+(realM[i]>b?400:600)+';color:'+(realM[i]>b?'#ff5c5c':'var(--accent-2)')+';">'+fmtMoney2(realM[i]/[30,31,31][i])+'/dia</div></div>').join('');
   const dif = real - planToDate, resta = total - real;
   document.getElementById('budgetFoot').innerHTML = 'Compara\u00e7\u00e3o pelo <strong>valor l\u00edquido</strong> (bruto menos 12,2% de impostos), porque o gasto do Gerenciador n\u00e3o inclui impostos. Or\u00e7amento l\u00edquido: M\u00eas 1 (15/09\u201314/10) '+fmtMoney2(budget[0])+' \u00b7 M\u00eas 2 (15/10\u201314/11) '+fmtMoney2(budget[1])+' \u00b7 M\u00eas 3 (15/11\u201314/12) '+fmtMoney2(budget[2])+'. Realizado: <strong>M\u00eas 1</strong> '+fmtMoney2(realM[0])+' ('+pf(realM[0]/budget[0]*100)+') \u00b7 <strong>M\u00eas 2</strong> '+fmtMoney2(realM[1])+' ('+pf(realM[1]/budget[1]*100)+') \u00b7 <strong>M\u00eas 3</strong> (inclui 15/12) '+fmtMoney2(realM[2])+' ('+pf(realM[2]/planM3*100)+'). Total dos 3 meses: realizado = '+pf(pctToDate)+' ('+fmtMoney2(Math.abs(dif))+(dif>0?' acima':' abaixo')+'; m\u00e9dia de '+fmtMoney2(real/totalDias)+'/dia em '+totalDias+' dias). Veicula\u00e7\u00e3o encerrada em 15/12. A barra tem os meses na propor\u00e7\u00e3o do or\u00e7amento de cada um.';
 })();
@@ -1072,7 +1072,7 @@ document.getElementById('stageFoot2').innerHTML =
 })();
 </script>
 <script>
-// ---- 18 - anúncios do período: [código, campanha(r|f|t), gasto, impressões, visualizações, engajamento, cliques no link, LPV]
+// ---- 20 - anúncios do período: [código, campanha(r|f|t), gasto, impressões, visualizações, engajamento, cliques no link, LPV]
 (function(){
 const ADS = [
 ["25", "f", 69.46, 55152, 55235, 12813, 21, 0],
@@ -1167,6 +1167,7 @@ const POST = {"01A": "15/09", "01B": "14/08", "02": "14/08", "03": "20/08", "04"
 const DATAS = {"01A": "15.09 - 16.09", "01B": "16.09 - 27.09", "02": "16.09 - 27.09", "03": "16.09 - 18.09", "04": "16.09 - 18.09", "05": "18.09 - 13.10", "06": "22.09 - 13.10", "07": "29.09 - 15.10", "08": "06.10 - 31.10", "09": "15.10 - 05.11", "10": "06.10 - 15.10", "11": "15.10 - 21.10", "12": "15.10 - 22.10", "13": "21.10 - 06.11", "14A": "22.10 - 04.12", "14B": "31.10 - 06.11", "15": "22.10 - 04.12", "16": "31.10 - 25.11", "17": "06.11 - 25.11", "18": "06.11 - 16.11", "19": "16.11 - 04.12", "20": "16.11 - 01.12", "21": "25.11 - 01.12", "22": "01.12 - 04.12", "23": "04.12 - 15.12", "24": "04.12 - 15.12", "25": "07.12 - 15.12", "26": "07.12 - 15.12"};
 // anúncios ainda ativos na conta (consultado em 08/12): mostra só a data inicial
 const ATIVOS = [];
+const THUMBS = ['01A','01B','02','03','04','05','06','07','08','09','10','11','12','13','14A','14B','15','16','17','18','19','20','21','22','23','24','25','26'];
 const chip = {r:['IG','#ff7a3d'], f:['FB','#8b5cf6'], t:['TR','#22d3ee']};
 const g = {};
 ADS.forEach(a=>{
@@ -1177,7 +1178,7 @@ ADS.forEach(a=>{
 const list = Object.values(g).sort((p,q)=>p.cod.localeCompare(q.cod,'pt-BR',{numeric:true}));
 const cells = v => `<td>${fmtMoney2(v[0])}</td>` + v.slice(1).map(n=>`<td>${fmtNum(n)}</td>`).join('');
 document.querySelector('#adsTable tbody').innerHTML = list.map(x=>`<tr>
-  <td style="color:var(--accent);font-weight:600;">AD ${x.cod}</td>
+  <td style="color:var(--accent);font-weight:600;"><div style="display:flex;align-items:center;gap:10px;white-space:nowrap;">${THUMBS.includes(x.cod)?`<a href="assets/thumbs/ad-${x.cod}.jpg" target="_blank" rel="noopener" style="flex:none;"><img src="assets/thumbs/ad-${x.cod}.jpg" alt="Capa do AD ${x.cod}" loading="lazy" style="display:block;width:52px;height:65px;object-fit:cover;border-radius:6px;border:1px solid #3a3f4a;"></a>`:''}<span>AD ${x.cod}</span></div></td>
   <td class="peca">${TITULOS[x.cod]||''}<span class="ad-datas">${DATAS[x.cod]?'('+(ATIVOS.includes(x.cod)?DATAS[x.cod].split(' - ')[0]+' - ativo':DATAS[x.cod])+')':''}</span></td>
   <td class="fmt">${FORMATO[x.cod]||'—'}</td>
   <td class="fmt">${POST[x.cod]||'—'}</td>
@@ -1187,8 +1188,7 @@ const tot = [0,0,0,0,0,0];
 list.forEach(x=>x.v.forEach((n,i)=>tot[i]+=n));
 document.querySelector('#adsTable tfoot').innerHTML = `<tr><td colspan="5">Total</td>${cells(tot)}</tr>`;
 document.getElementById('adsNote').textContent = list.length + ' anúncios \u00b7 15/09 \u2014 15/12';
-// ---- 19 e 20 - top 3 por rede (mesma base do 18): Instagram = campanhas r (IG) e t (tráfego); Facebook = f
-const THUMBS = ['05','06','08','10','12','14A','15','16','20'];
+// ---- 18 e 19 - top 3 por rede (mesma base do 20): Instagram = campanhas r (IG) e t (tráfego); Facebook = f
 const BLOCOS = [
   {titulo:'Maior investimento', i:0, cor:'#ff7a3d', fmt:fmtMoney2},
   {titulo:'Mais visualiza\u00e7\u00f5es', i:2, cor:'#3ddc97', fmt:fmtNum},
@@ -1220,6 +1220,31 @@ function renderTop(id, camps){
 }
 renderTop('topAdsIG', ['r','t']);
 renderTop('topAdsFB', ['f']);
+})();
+</script>
+<div id="adZoom" role="dialog" aria-modal="true" aria-label="Imagem do an&uacute;ncio" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(10,11,14,.92);flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;box-sizing:border-box;">
+  <button type="button" id="adZoomBack" style="background:none;border:1px solid #3ddc97;color:#3ddc97;border-radius:999px;padding:9px 22px;font:inherit;font-size:13px;cursor:pointer;">&larr; Voltar</button>
+  <img id="adZoomImg" alt="" style="max-width:100%;max-height:calc(100% - 90px);min-height:0;border-radius:10px;border:1px solid #3a3f4a;">
+  <div id="adZoomCap" style="font-size:12px;color:#e9ecf1;"></div>
+</div>
+<script>
+(function(){
+  const box=document.getElementById('adZoom'), img=document.getElementById('adZoomImg'), cap=document.getElementById('adZoomCap'), back=document.getElementById('adZoomBack');
+  let origem=null;
+  function fechar(){ box.style.display='none'; document.body.style.overflow=''; if(origem) origem.focus({preventScroll:true}); origem=null; }
+  document.addEventListener('click', e=>{
+    const a=e.target.closest('#adsTable tbody a');
+    if(!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    origem=a;
+    img.src=a.getAttribute('href');
+    cap.textContent=img.alt=a.querySelector('img').alt.replace('Capa do ','');
+    box.style.display='flex'; document.body.style.overflow='hidden';
+    back.focus();
+  });
+  back.addEventListener('click', fechar);
+  box.addEventListener('click', e=>{ if(e.target===box) fechar(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && origem) fechar(); });
 })();
 </script>
 </body>
